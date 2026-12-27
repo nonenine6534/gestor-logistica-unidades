@@ -1,21 +1,26 @@
 # Gestor de logística de unidades
 
-Controla inventario, solicitudes y entregas de material de una unidad.
+Controla inventario, solicitudes y entregas de material con alertas de stock. Proyecto educativo de práctica de Carlos Destrades (nonenine6534), datos ficticios.
 
-Categoría: Sistemas militares (simulación y gestión). Proyecto de Carlos Destrades (nonenine6534), parte de su serie de 70 repositorios de práctica.
+## Problema que resuelve
+Un inventario que solo suma y resta no avisa antes de quedarse sin material ni deja rastro de quién recibió qué. Aquí cada artículo tiene un **mínimo**, las entregas quedan registradas con solicitante y el stock nunca queda negativo.
 
-## Cómo correrlo
-
+## Cómo ejecutarlo
 ```bash
 python3 main.py
+python3 test_main.py
+```
+Sin dependencias externas.
+
+## Ejemplo
+```text
+Entrega válida: True
+Entrega sin stock: False
+...
+ALERTA Botiquines: stock bajo (4, mínimo 5)
 ```
 
-## Qué incluye
-
-- Código fuente pequeño, comentado y ejecutable sin dependencias externas.
-- Datos de ejemplo para probarlo al instante.
-- `main.py` con gestor en memoria y demo.
-
-## Nota
-
-Proyecto educativo y de simulación/gestión. No contiene instrucciones de armas ni datos reales sensibles.
+## Mejora del 2026-12-27
+- Artículos con mínimo y estados disponible/stock bajo/agotado.
+- Solicitudes con solicitante e historial de entregas; reposición sumando al mismo artículo.
+- Validación de cantidades y `test_main.py` con 3 pruebas.
